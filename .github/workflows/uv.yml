@@ -100,17 +100,17 @@ jobs:
     env:
       PIP_CONSTRAINT: ${{ inputs.pip-constraint }}
     steps:
-      - uses: actions/checkout@v7
-        with:
-          set-safe-directory: true
-
-      - run: git config --global --add safe.directory "${GITHUB_WORKSPACE}"
-
       - name: Set up pnpm
         if: ${{ inputs.datadog_tags }}
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 11
+
+      - uses: actions/checkout@v7
+        with:
+          set-safe-directory: true
+
+      - run: git config --global --add safe.directory "${GITHUB_WORKSPACE}"
 
       - name: Tag Job
         if: ${{ inputs.datadog_tags }}
