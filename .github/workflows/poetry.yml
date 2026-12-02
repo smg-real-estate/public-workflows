@@ -111,6 +111,12 @@ jobs:
 
       - run: git config --global --add safe.directory "${GITHUB_WORKSPACE}"
 
+      - name: Set up pnpm
+        if: ${{ inputs.datadog_tags }}
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11
+
       - name: Tag Job
         if: ${{ inputs.datadog_tags }}
         uses: smg-real-estate/.github-ts/.github/actions/datadog-tag-job@v2.3.3
