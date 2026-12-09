@@ -1,0 +1,15 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  annotations:
+    github.com/project-slug: smg-real-estate/public-workflows
+  name: public-workflows
+  description: Collection of publicly available GitHub Actions workflows.
+  links:
+  - url: https://github.com/smg-real-estate/public-workflows
+    title: GitHub Repo
+    icon: github
+spec:
+  type: library
+  lifecycle: production
+  owner: arctic-foxes
